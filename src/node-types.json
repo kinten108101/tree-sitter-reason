@@ -260,6 +260,14 @@
         "named": true
       },
       {
+        "type": "paren_expression",
+        "named": true
+      },
+      {
+        "type": "paren_open_expression",
+        "named": true
+      },
+      {
         "type": "sign_expression",
         "named": true
       },
@@ -269,6 +277,10 @@
       },
       {
         "type": "ternary_expression",
+        "named": true
+      },
+      {
+        "type": "try_expression",
         "named": true
       },
       {
@@ -303,6 +315,10 @@
       },
       {
         "type": "or_operator",
+        "named": true
+      },
+      {
+        "type": "pipefirst_operator",
         "named": true
       },
       {
@@ -855,7 +871,11 @@
       "required": false,
       "types": [
         {
-          "type": "_simple_expression",
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "expression",
           "named": true
         },
         {
@@ -1824,10 +1844,6 @@
       "required": true,
       "types": [
         {
-          "type": "_pattern",
-          "named": true
-        },
-        {
           "type": "_type",
           "named": true
         },
@@ -2085,6 +2101,10 @@
           },
           {
             "type": "or_operator",
+            "named": true
+          },
+          {
+            "type": "pipefirst_operator",
             "named": true
           },
           {
@@ -2554,7 +2574,7 @@
     "named": true,
     "fields": {
       "pattern": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -2563,6 +2583,10 @@
           },
           {
             "type": "record_destructure",
+            "named": true
+          },
+          {
+            "type": "tuple_pattern",
             "named": true
           },
           {
@@ -2578,6 +2602,10 @@
       "types": [
         {
           "type": "_type",
+          "named": true
+        },
+        {
+          "type": "block",
           "named": true
         },
         {
@@ -3337,6 +3365,44 @@
     }
   },
   {
+    "type": "paren_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "paren_open_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "module_path",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "parenthesized_class_expression",
     "named": true,
     "fields": {},
@@ -3737,6 +3803,14 @@
         {
           "type": "field_pattern",
           "named": true
+        },
+        {
+          "type": "parenthesized_operator",
+          "named": true
+        },
+        {
+          "type": "value_name",
+          "named": true
         }
       ]
     }
@@ -3937,6 +4011,10 @@
           "named": true
         },
         {
+          "type": "block",
+          "named": true
+        },
+        {
           "type": "expression",
           "named": true
         }
@@ -4036,6 +4114,29 @@
     }
   },
   {
+    "type": "try_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "_pattern",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "tuple_pattern",
     "named": true,
     "fields": {},
@@ -4045,6 +4146,10 @@
       "types": [
         {
           "type": "_binding_pattern",
+          "named": true
+        },
+        {
+          "type": "_pattern",
           "named": true
         }
       ]
@@ -4600,6 +4705,18 @@
     "named": false
   },
   {
+    "type": "and*",
+    "named": false
+  },
+  {
+    "type": "and+",
+    "named": false
+  },
+  {
+    "type": "and-",
+    "named": false
+  },
+  {
     "type": "and_operator",
     "named": true
   },
@@ -4748,6 +4865,18 @@
     "named": false
   },
   {
+    "type": "let*",
+    "named": false
+  },
+  {
+    "type": "let+",
+    "named": false
+  },
+  {
+    "type": "let-",
+    "named": false
+  },
+  {
     "type": "let_and_operator",
     "named": true
   },
@@ -4813,6 +4942,10 @@
   },
   {
     "type": "or_operator",
+    "named": true
+  },
+  {
+    "type": "pipefirst_operator",
     "named": true
   },
   {

@@ -7,6 +7,7 @@ const PREC = {
   app: 16,
   neg: 15,
   pow: 14,
+  pipefirst: 19,
   mult: 13,
   add: 12,
   cons: 11,
@@ -1043,6 +1044,11 @@ module.exports = grammar({
           associativity: "right",
         },
         {
+          operator: $.pipefirst_operator,
+          precedence: PREC.pipefirst,
+          associativity: "right",
+        },
+        {
           operator: $.mult_operator,
           precedence: PREC.mult,
           associativity: "left",
@@ -1743,6 +1749,7 @@ module.exports = grammar({
     _infix_operator: ($) =>
       choice(
         $.pow_operator,
+        $.pipefirst_operator,
         $.mult_operator,
         $.add_operator,
         $.concat_operator,
@@ -1756,6 +1763,8 @@ module.exports = grammar({
 
     pow_operator: ($) =>
       token(choice("lsl", "lsr", "asr", seq("**", repeat(OP_CHAR)))),
+
+    pipefirst_operator: ($) => token(seq("->", repeat(OP_CHAR))),
 
     mult_operator: ($) =>
       token(

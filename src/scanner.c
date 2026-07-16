@@ -182,6 +182,22 @@ static bool scan_automatic_semicolon(TSLexer *lexer, bool comment_condition,
     }
     break;
 
+  // Don't insert a semicolon before `and`, but do insert one before an identifier
+  case 'a':
+    skip(lexer);
+
+    for (unsigned i = 0; i < 2; i++) {
+      if (lexer->lookahead != "nd"[i]) {
+        return true;
+      }
+      skip(lexer);
+    }
+
+    if (!iswalpha(lexer->lookahead)) {
+      return false;
+    }
+    break;
+
   default:
     break;
   }

@@ -96,18 +96,35 @@ module.exports = grammar(require("./embedded/ocaml"), {
 
     let_binding: ($) =>
       seq(
-        "let",
+        $._let_binding_0,
+        repeat($._let_and_binding),
+        $._semicolon,
+      ),
+
+    _let_binding_0: ($) =>
+      seq(
+        choice("let", "let*", "let+", "let-"),
         optional("rec"),
+        field("pattern", choice($._value_name, $.record_destructure, $.tuple_pattern)),
+        optional(seq(":", $._type)),
+        "=",
+        choice($.expression, $.block),
+      ),
+
+    _let_and_binding: ($) =>
+      seq(
+        choice("and", "and*", "and+", "and-"),
         field("pattern", choice($._value_name, $.record_destructure)),
         optional(seq(":", $._type)),
         "=",
-        $.expression,
-        $._semicolon,
+        choice($.expression, $.block),
       ),
 
     record_destructure: ($) =>
       seq("{", commaSep1($.record_destructure_field), "}"),
     record_destructure_field: ($) => $._value_name,
+
+    record_pattern: ($) => seq("(", commaAtLeast1($._value_name), ")"),
 
     expression: ($) =>
       choice($._expression, seq("(", $.expression, ":", $._type, ")")),
@@ -126,13 +143,15 @@ module.exports = grammar(require("./embedded/ocaml"), {
         $.switch_expression,
         $.function_expression,
         // $.fun_expression,
-        // $.try_expression,
+        $.try_expression,
         // $.let_expression,
         // $.assert_expression,
         // $.lazy_expression,
         // $.let_module_expression,
+        $.paren_open_expression,
         // $.let_open_expression,
         // $.let_exception_expression
+        $.paren_expression,
 
         // Reason Only
         $.unpack,
@@ -140,6 +159,12 @@ module.exports = grammar(require("./embedded/ocaml"), {
         // JSX
         $._jsx_element,
       ),
+
+    paren_open_expression: ($) =>
+      seq($.module_path, ".", "(", choice($.expression, $.block), ")"),
+
+    paren_expression: ($) =>
+      seq("(", $.expression, ")"),
 
     _simple_expression: ($) =>
       choice(
@@ -174,7 +199,10 @@ module.exports = grammar(require("./embedded/ocaml"), {
     unpack: ($) => prec.left(PREC.prefix, seq("...", $._simple_expression)),
 
     switch_expression: ($) =>
-      seq("switch", "(", $.expression, ")", "{", repeat($._switch_case), "}"),
+      seq("switch", "(", $.expression, $.block, ")", "{", repeat($._switch_case), "}"),
+
+    try_expression: ($) =>
+      seq("try", "(", $.expression, $.block, ")", "{", repeat($._switch_case), "}"),
 
     _switch_case: ($) => seq("|", $._pattern, "=>", $.expression),
 
@@ -359,6 +387,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
     //       seq($._identifier, optional(seq(":", $.type_annotation))),
     //     )
     //   ),
+    _argument: ($) => choice($.expression, $.block, $.labeled_argument),
 
     application_expression: ($) =>
       prec.left(
@@ -671,6 +700,10 @@ function parenthesize(rule) {
 
 function path(prefix, final) {
   return choice(final, seq(prefix, ".", final));
+}
+
+function sep(delimiter, rule) {
+  return repeat(seq(delimiter, rule));
 }
 
 function sep1(delimiter, rule) {
