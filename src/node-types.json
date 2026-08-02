@@ -402,7 +402,15 @@
         "named": true
       },
       {
+        "type": "alias_pattern",
+        "named": true
+      },
+      {
         "type": "constructor_pattern",
+        "named": true
+      },
+      {
+        "type": "tuple_pattern",
         "named": true
       }
     ]
@@ -644,6 +652,10 @@
         "named": true
       },
       {
+        "type": "record_destructure",
+        "named": true
+      },
+      {
         "type": "tag",
         "named": true
       },
@@ -828,6 +840,14 @@
         {
           "type": "_binding_pattern",
           "named": true
+        },
+        {
+          "type": "_pattern",
+          "named": true
+        },
+        {
+          "type": "value_pattern",
+          "named": true
         }
       ]
     }
@@ -967,19 +987,19 @@
           "named": true
         },
         {
-          "type": "_signature_item",
-          "named": true
-        },
-        {
-          "type": "_structure_item",
-          "named": true
-        },
-        {
           "type": "_type",
           "named": true
         },
         {
-          "type": "expression_item",
+          "type": "exception_definition",
+          "named": true
+        },
+        {
+          "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "external",
           "named": true
         },
         {
@@ -987,7 +1007,27 @@
           "named": true
         },
         {
-          "type": "toplevel_directive",
+          "type": "item_attribute",
+          "named": true
+        },
+        {
+          "type": "let_binding",
+          "named": true
+        },
+        {
+          "type": "module_definition",
+          "named": true
+        },
+        {
+          "type": "mutable_record_update",
+          "named": true
+        },
+        {
+          "type": "open_statement",
+          "named": true
+        },
+        {
+          "type": "type_definition",
           "named": true
         }
       ]
@@ -1025,7 +1065,19 @@
       "required": false,
       "types": [
         {
+          "type": "exception_definition",
+          "named": true
+        },
+        {
           "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "external",
+          "named": true
+        },
+        {
+          "type": "item_attribute",
           "named": true
         },
         {
@@ -1385,7 +1437,19 @@
       "required": false,
       "types": [
         {
+          "type": "exception_definition",
+          "named": true
+        },
+        {
           "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "external",
+          "named": true
+        },
+        {
+          "type": "item_attribute",
           "named": true
         },
         {
@@ -1612,19 +1676,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
-          "type": "attribute_id",
-          "named": true
-        },
-        {
           "type": "constructor_declaration",
-          "named": true
-        },
-        {
-          "type": "item_attribute",
           "named": true
         }
       ]
@@ -1715,15 +1771,7 @@
       "required": true,
       "types": [
         {
-          "type": "_polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "attribute_id",
-          "named": true
-        },
-        {
-          "type": "item_attribute",
+          "type": "_type",
           "named": true
         },
         {
@@ -2578,19 +2626,7 @@
         "required": true,
         "types": [
           {
-            "type": "parenthesized_operator",
-            "named": true
-          },
-          {
-            "type": "record_destructure",
-            "named": true
-          },
-          {
-            "type": "tuple_pattern",
-            "named": true
-          },
-          {
-            "type": "value_name",
+            "type": "_pattern",
             "named": true
           }
         ]
@@ -2610,6 +2646,14 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "let_and_operator",
+          "named": true
+        },
+        {
+          "type": "let_operator",
           "named": true
         }
       ]
@@ -4681,10 +4725,6 @@
     "named": false
   },
   {
-    "type": "[@@",
-    "named": false
-  },
-  {
     "type": "[@@@",
     "named": false
   },
@@ -4702,18 +4742,6 @@
   },
   {
     "type": "and",
-    "named": false
-  },
-  {
-    "type": "and*",
-    "named": false
-  },
-  {
-    "type": "and+",
-    "named": false
-  },
-  {
-    "type": "and-",
     "named": false
   },
   {
@@ -4862,18 +4890,6 @@
   },
   {
     "type": "let",
-    "named": false
-  },
-  {
-    "type": "let*",
-    "named": false
-  },
-  {
-    "type": "let+",
-    "named": false
-  },
-  {
-    "type": "let-",
     "named": false
   },
   {

@@ -1,6 +1,9 @@
 // REASON GRAMMAR
+//
+const OP_CHAR = /[!$%&*+\-./:<=>?@^|~]/;
 
 const PREC = {
+  attribute: 1,
   prefix: 19,
   dot: 18,
   hash: 17,
@@ -50,13 +53,18 @@ module.exports = grammar(require("./embedded/ocaml"), {
     compilation_unit: ($) => repeat($._statement),
 
     _statement: ($) =>
-      choice(
-        $.let_binding,
-        $.type_definition,
-        $.expression_statement,
-        $.open_statement,
-        $.module_definition,
-        $.mutable_record_update,
+      seq(
+        repeat($.item_attribute),
+        choice(
+          $.let_binding,
+          $.type_definition,
+          $.expression_statement,
+          $.open_statement,
+          $.module_definition,
+          $.exception_definition,
+          $.mutable_record_update,
+          $.external,
+        )
       ),
 
     expression_statement: ($) => seq($.expression, $._semicolon),
@@ -71,12 +79,40 @@ module.exports = grammar(require("./embedded/ocaml"), {
         $._semicolon,
       ),
 
+    exception_definition: ($) =>
+      seq(
+        "exception",
+        $.constructor_declaration,
+        $._semicolon,
+      ),
+
+    external: ($) =>
+      seq(
+        // repeat($.item_attribute),
+        "external",
+        $._value_name,
+        seq(":", $._type),
+        "=",
+        repeat1($.string),
+        $._semicolon
+      ),
+
+    item_attribute: ($) =>
+      seq("[@", $.attribute_id, optional($.attribute_payload), "]"),
+
+    attribute_payload: ($) =>
+      choice(
+        $._statement,
+        seq(":", optional(choice($._type/* , $._signature */))),
+        seq("?", $._pattern, optional($.guard)),
+      ),
+
     module_binding: ($) =>
       seq(
         field("name", choice($._module_name, alias("_", $.module_name))),
         repeat($.module_parameter),
         // optional($._module_typed),
-        optional(seq(choice("=", ":="), field("body", $._module_expression))),
+        optional(seq(optional(choice("=", ":=")), field("body", $._module_expression))),
         // repeat($.item_attribute),
       ),
 
@@ -101,11 +137,16 @@ module.exports = grammar(require("./embedded/ocaml"), {
         $._semicolon,
       ),
 
+    let_operator: ($) => token(choice(
+      seq("let", /[$&*+\-/<=>@^|]/, repeat(OP_CHAR)),
+      seq("let", "%", /(\\#)?[a-zA-Z_][a-zA-Z\.0-9_']*/),
+    )),
+
     _let_binding_0: ($) =>
       seq(
-        choice("let", "let*", "let+", "let-"),
+        choice("let", $.let_operator),
         optional("rec"),
-        field("pattern", choice($._value_name, $.record_destructure, $.tuple_pattern)),
+        field("pattern", $._pattern),
         optional(seq(":", $._type)),
         "=",
         choice($.expression, $.block),
@@ -113,8 +154,8 @@ module.exports = grammar(require("./embedded/ocaml"), {
 
     _let_and_binding: ($) =>
       seq(
-        choice("and", "and*", "and+", "and-"),
-        field("pattern", choice($._value_name, $.record_destructure)),
+        choice("and", $.let_and_operator),
+        field("pattern", $._pattern),
         optional(seq(":", $._type)),
         "=",
         choice($.expression, $.block),
@@ -214,6 +255,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
         $.constructor_path,
         $.tag,
         // $.polymorphic_variant_pattern,
+        $.record_destructure,
         // $.record_pattern,
         // $.list_pattern,
         // $.array_pattern,
@@ -231,16 +273,19 @@ module.exports = grammar(require("./embedded/ocaml"), {
     _pattern: ($) =>
       choice(
         $._simple_pattern,
-        // $.alias_pattern,
+        $.alias_pattern,
         // $.or_pattern,
         $.constructor_pattern,
         // $.tag_pattern,
-        // $.tuple_pattern,
+        $.tuple_pattern,
         // $.cons_pattern,
         // $.range_pattern,
         // $.lazy_pattern,
         // $.exception_pattern
       ),
+
+    alias_pattern: ($) =>
+      prec.left(PREC.match, seq($._pattern, "as", $._value_pattern)),
 
     // list_concat: ($) =>
     //   prec.left(PREC.concat, seq($.expression, "@", $.expression)),
@@ -399,9 +444,9 @@ module.exports = grammar(require("./embedded/ocaml"), {
     labeled_argument: ($) =>
       choice(
         $._label,
-        seq($._label, token.immediate("="), $._simple_expression),
         // let print = (~prefix: option(string)=?, text) => text;
         seq("~", $._label_name, $._typed, "=", choice($.expression, "?")),
+        seq($._label, token.immediate("="), $._simple_expression),
       ),
 
     variant_expression: ($) =>
