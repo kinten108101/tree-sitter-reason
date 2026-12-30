@@ -256,6 +256,7 @@
   ":>"
   ; "+="
   ":="
+	"=>" ; new in reason, equivalent of ->
   ".." ] @punctuation.delimiter
 
 ; Operators
