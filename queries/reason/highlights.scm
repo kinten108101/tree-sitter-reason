@@ -182,14 +182,14 @@
   "include"
   "open" ] @keyword.import
 
-[
+	; [
   ; "for"
   ; "to"
   ; "downto"
-  "while"
+  ; "while"
   ; "do"
   ; "done"
-	] @keyword.repeat
+	; ] @keyword.repeat
 
 ; Punctuation
 ;------------
