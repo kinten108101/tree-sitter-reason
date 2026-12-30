@@ -10201,6 +10201,10 @@
             },
             {
               "type": "SYMBOL",
+              "name": "let_open_statement"
+            },
+            {
+              "type": "SYMBOL",
               "name": "open_statement"
             },
             {
@@ -10229,6 +10233,27 @@
         {
           "type": "SYMBOL",
           "name": "expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_semicolon"
+        }
+      ]
+    },
+    "let_open_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "let"
+        },
+        {
+          "type": "STRING",
+          "value": "open"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "module_path"
         },
         {
           "type": "SYMBOL",

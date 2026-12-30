@@ -59,6 +59,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
           $.let_binding,
           $.type_definition,
           $.expression_statement,
+          $.let_open_statement,
           $.open_statement,
           $.module_definition,
           $.exception_definition,
@@ -68,6 +69,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
       ),
 
     expression_statement: ($) => seq($.expression, $._semicolon),
+    let_open_statement: ($) => seq("let", "open", $.module_path, $._semicolon),
     open_statement: ($) => seq("open", $.module_path, $._semicolon),
 
     module_definition: ($) =>
