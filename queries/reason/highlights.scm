@@ -184,11 +184,12 @@
 
 [
   ; "for"
-  "to"
-  "downto"
+  ; "to"
+  ; "downto"
   "while"
-  "do"
-  "done" ] @keyword.repeat
+  ; "do"
+  ; "done"
+	] @keyword.repeat
 
 ; Punctuation
 ;------------
