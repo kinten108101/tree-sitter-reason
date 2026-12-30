@@ -270,16 +270,17 @@
   (assign_operator)
   (hash_operator)
   (indexing_operator)
-  (let_operator)
+  ; (let_operator)
   (and_operator)
   (match_operator)] @operator
 
 ; (match_expression
 ;   (match_operator)) @keyword
 
-(value_definition
+; (value_definition
   [(let_operator)
-   (let_and_operator)] @keyword)
+   (let_and_operator)] @keyword
+; )
 
 [
   "*"
