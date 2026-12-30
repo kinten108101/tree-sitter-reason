@@ -304,7 +304,7 @@
   ; (directive)
 ] @comment @spell
 
-(shebang) @keyword.directive
+; (shebang) @keyword.directive
 
 
 ;; JSX
