@@ -157,7 +157,7 @@
 ] @keyword
 
 [
-  "lazy"
+  ; "lazy"
   "mutable"
   "nonrec"
   "rec"
