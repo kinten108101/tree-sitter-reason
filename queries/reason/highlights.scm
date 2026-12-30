@@ -194,10 +194,10 @@
 ; Punctuation
 ;------------
 
-; (attribute
-;   [
-;     "[@"
-;     "]" ] @punctuation.special)
+(attribute
+  [
+    "[@"
+    "]" ] @punctuation.special)
 
 ; (item_attribute
 ;   ["[@@" "]"] @punctuation.special)
