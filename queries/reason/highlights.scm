@@ -134,7 +134,7 @@
 [
   "and"
   "as"
-  "assert"
+  ; "assert"
   "begin"
   "class"
   "constraint"
@@ -144,7 +144,7 @@
   "inherit"
   "initializer"
   "let"
-  "match"
+  ; "match"
   "method"
   "module"
   "new"
