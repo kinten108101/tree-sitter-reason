@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "reason",
   "inherits": "ocaml",
   "word": "_identifier",
@@ -9696,8 +9697,61 @@
       }
     },
     "extended_module_path": {
-      "type": "STRING",
-      "value": "TODO: extended_module_path"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_module_name"
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "extended_module_path"
+                },
+                {
+                  "type": "STRING",
+                  "value": "."
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_module_name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "extended_module_path"
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "("
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "extended_module_path"
+                },
+                {
+                  "type": "STRING",
+                  "value": ")"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "module_type_path": {
       "type": "CHOICE",
@@ -9984,7 +10038,7 @@
       "type": "ALIAS",
       "content": {
         "type": "SYMBOL",
-        "name": "_capitalized_identifier"
+        "name": "_uppercase_identifier"
       },
       "named": true,
       "value": "module_name"
@@ -9996,11 +10050,11 @@
         "members": [
           {
             "type": "SYMBOL",
-            "name": "_capitalized_identifier"
+            "name": "_uppercase_identifier"
           },
           {
             "type": "SYMBOL",
-            "name": "_identifier"
+            "name": "_lowercase_identifier"
           }
         ]
       },
@@ -10023,6 +10077,14 @@
     "_capitalized_identifier": {
       "type": "PATTERN",
       "value": "[A-Z][a-zA-Z0-9_']*"
+    },
+    "_lowercase_identifier": {
+      "type": "PATTERN",
+      "value": "(\\\\#)?[\\p{Ll}_][\\p{XID_Continue}']*"
+    },
+    "_uppercase_identifier": {
+      "type": "PATTERN",
+      "value": "[\\p{Lu}][\\p{XID_Continue}']*"
     },
     "_label": {
       "type": "SEQ",
@@ -11632,5 +11694,6 @@
     "_constant",
     "_signed_constant",
     "_infix_operator"
-  ]
+  ],
+  "reserved": {}
 }
