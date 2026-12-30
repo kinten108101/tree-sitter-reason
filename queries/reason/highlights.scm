@@ -183,7 +183,7 @@
   "open" ] @keyword.import
 
 [
-  "for"
+  ; "for"
   "to"
   "downto"
   "while"
