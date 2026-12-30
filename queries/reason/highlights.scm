@@ -134,7 +134,7 @@
 [
   "and"
   "as"
-  ; "assert"
+  "assert"
   "begin"
   "class"
   "constraint"
