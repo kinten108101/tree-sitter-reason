@@ -149,11 +149,12 @@
   "object"
   "of"
   "sig"
-  "struct"
+  ; "struct"
   "type"
   "val"
   "when"
-  "with" ] @keyword
+  "with"
+] @keyword
 
 [
   "lazy"
