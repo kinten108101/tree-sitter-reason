@@ -295,8 +295,9 @@
 ;---------
 [
   (comment)
-  (line_number_directive)
-  (directive)] @comment @spell
+  ; (line_number_directive)
+  ; (directive)
+] @comment @spell
 
 (shebang) @keyword.directive
 
