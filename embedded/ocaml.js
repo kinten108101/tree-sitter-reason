@@ -1852,10 +1852,10 @@ module.exports = grammar({
 
     extended_module_path: $ => choice(
       path($.extended_module_path, $._module_name),
-      seq(
-        $.extended_module_path,
-        parenthesize($.extended_module_path),
-      ),
+      // seq(
+      //   $.extended_module_path,
+      //   parenthesize($.extended_module_path),
+      // ),
     ),
 
     module_type_path: ($) => path($.extended_module_path, $._module_type_name),
@@ -1880,8 +1880,12 @@ module.exports = grammar({
     _instance_variable_name: ($) =>
       alias($._identifier, $.instance_variable_name),
 
-    _module_name: ($) => alias($._uppercase_identifier, $.module_name),
-    _module_type_name: $ => alias(choice($._uppercase_identifier, $._lowercase_identifier), $.module_type_name),
+    _module_name: ($) => alias($._capitalized_identifier, $.module_name),
+    _module_type_name: ($) =>
+      alias(
+        choice($._capitalized_identifier, $._identifier),
+        $.module_type_name,
+      ),
     _constructor_name: ($) =>
       choice(
         alias($._capitalized_identifier, $.constructor_name),
@@ -1890,8 +1894,6 @@ module.exports = grammar({
 
     _identifier: ($) => /(\\#)?[a-z_][a-zA-Z0-9_']*/,
     _capitalized_identifier: ($) => /[A-Z][a-zA-Z0-9_']*/,
-    _lowercase_identifier: $ => /(\\#)?[\p{Ll}_][\p{XID_Continue}']*/,
-    _uppercase_identifier: $ => /[\p{Lu}][\p{XID_Continue}']*/,
 
     _label: ($) => seq(choice("~", "?"), $._label_name),
     directive: ($) =>

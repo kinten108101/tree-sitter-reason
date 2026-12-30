@@ -9724,32 +9724,6 @@
               ]
             }
           ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "extended_module_path"
-            },
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "("
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "extended_module_path"
-                },
-                {
-                  "type": "STRING",
-                  "value": ")"
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -10038,7 +10012,7 @@
       "type": "ALIAS",
       "content": {
         "type": "SYMBOL",
-        "name": "_uppercase_identifier"
+        "name": "_capitalized_identifier"
       },
       "named": true,
       "value": "module_name"
@@ -10050,11 +10024,11 @@
         "members": [
           {
             "type": "SYMBOL",
-            "name": "_uppercase_identifier"
+            "name": "_capitalized_identifier"
           },
           {
             "type": "SYMBOL",
-            "name": "_lowercase_identifier"
+            "name": "_identifier"
           }
         ]
       },
@@ -10077,14 +10051,6 @@
     "_capitalized_identifier": {
       "type": "PATTERN",
       "value": "[A-Z][a-zA-Z0-9_']*"
-    },
-    "_lowercase_identifier": {
-      "type": "PATTERN",
-      "value": "(\\\\#)?[\\p{Ll}_][\\p{XID_Continue}']*"
-    },
-    "_uppercase_identifier": {
-      "type": "PATTERN",
-      "value": "[\\p{Lu}][\\p{XID_Continue}']*"
     },
     "_label": {
       "type": "SEQ",
