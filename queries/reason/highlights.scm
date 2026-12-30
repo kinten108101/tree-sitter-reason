@@ -199,23 +199,23 @@
 ;     "[@"
 ;     "]" ] @punctuation.special)
 
-(item_attribute
-  ["[@@" "]"] @punctuation.special)
+; (item_attribute
+;   ["[@@" "]"] @punctuation.special)
 
-(floating_attribute
-  ["[@@@" "]"] @punctuation.special)
+; (floating_attribute
+;   ["[@@@" "]"] @punctuation.special)
 
 (extension
   ["[%" "]"] @punctuation.special)
 
-(item_extension
-  ["[%%" "]"] @punctuation.special)
+; (item_extension
+;   ["[%%" "]"] @punctuation.special)
 
 (quoted_extension
   ["{%" "}"] @punctuation.special)
 
-(quoted_item_extension
-  ["{%%" "}"] @punctuation.special)
+; (quoted_item_extension
+;   ["{%%" "}"] @punctuation.special)
 
 "%" @punctuation.special
 
