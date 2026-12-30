@@ -220,16 +220,19 @@
 "%" @punctuation.special
 
 [
-  "("
-  ")"
   "["
   "]"
-  "{"
-  "}"
   "[|"
   "|]"
   "[<"
   "[>" ] @punctuation.bracket
+
+[
+  "("
+  ")"
+  "{"
+  "}"
+] @punctuation.paren
 
 (object_type
   ["<" ">"] @punctuation.bracket)
