@@ -171,7 +171,7 @@
 
 [
   "if"
-  "then"
+  ; "then"
   "else"] @keyword.conditional
 
 [
