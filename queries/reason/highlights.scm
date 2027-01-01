@@ -102,7 +102,8 @@
 ; Fields
 ;-------
 [(field_name)
- (instance_variable_name)] @variable.member
+ ; (instance_variable_name)
+ ] @variable.member
 
 ; Labels
 ; ------
