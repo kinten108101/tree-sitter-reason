@@ -127,7 +127,19 @@ module.exports = grammar(require("./embedded/ocaml"), {
         $.module_application,
       ),
 
-    _simple_module_expression: ($) => $.block,
+    module_application: ($) =>
+      seq(
+        field("functor", $._module_expression),
+        choice(field("argument", $._simple_module_expression), seq("(", ")")),
+      ),
+
+    _simple_module_expression: ($) =>
+      choice(
+        $.block,
+        $.parenthesized_module_expression,
+      ),
+
+    parenthesized_module_expression: ($) => parenthesize($._module_expression),
 
     mutable_record_update: ($) =>
       seq($.field_get_expression, "=", $.expression, $._semicolon),

@@ -2134,8 +2134,17 @@
       ]
     },
     "_simple_module_expression": {
-      "type": "SYMBOL",
-      "name": "block"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "parenthesized_module_expression"
+        }
+      ]
     },
     "_module_expression": {
       "type": "CHOICE",

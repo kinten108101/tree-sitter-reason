@@ -542,6 +542,10 @@
       {
         "type": "block",
         "named": true
+      },
+      {
+        "type": "parenthesized_module_expression",
+        "named": true
       }
     ]
   },
@@ -2916,6 +2920,21 @@
       "types": [
         {
           "type": "_class_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "parenthesized_module_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "_module_expression",
           "named": true
         }
       ]
