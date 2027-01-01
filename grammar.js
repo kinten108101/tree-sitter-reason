@@ -202,11 +202,14 @@ module.exports = grammar(require("./embedded/ocaml"), {
         "let",
         alias($._identifier, $.value_name),
         ":",
-        optional(seq(
-          repeat1($.type_variable),
-          "."
-        )),
-        $._type,
+        choice(
+          seq(
+            repeat1($.type_variable),
+            ".",
+            $._type
+          ),
+          $._type
+        ),
         $._semicolon,
       ),
 

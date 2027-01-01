@@ -1713,17 +1713,18 @@
                 {
                   "type": "STRING",
                   "value": "."
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_type"
                 }
               ]
             },
             {
-              "type": "BLANK"
+              "type": "SYMBOL",
+              "name": "_type"
             }
           ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_type"
         },
         {
           "type": "SYMBOL",
