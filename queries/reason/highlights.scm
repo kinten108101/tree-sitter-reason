@@ -1,3 +1,5 @@
+((compilation_unit) @_tag (#set! @_tag bo.commentstring "{/* %s */}"))
+
 ;; (call (expression (_) @function))
 ;;
 ;; (type_identifier) @type
