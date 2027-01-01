@@ -1,4 +1,4 @@
-((compilation_unit) @_tag (#set! @_tag bo.commentstring "{/* %s */}"))
+((compilation_unit) @_tag (#set! @_tag bo.commentstring "/* %s */"))
 
 ;; (call (expression (_) @function))
 ;;
