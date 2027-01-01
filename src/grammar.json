@@ -2198,7 +2198,7 @@
                   "name": "argument",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "_simple_module_expression"
+                    "name": "_module_expression"
                   }
                 },
                 {
@@ -2215,7 +2215,7 @@
                         "name": "argument",
                         "content": {
                           "type": "SYMBOL",
-                          "name": "_simple_module_expression"
+                          "name": "_module_expression"
                         }
                       }
                     ]

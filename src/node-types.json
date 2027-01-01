@@ -1488,7 +1488,7 @@
         "required": false,
         "types": [
           {
-            "type": "_simple_module_expression",
+            "type": "_module_expression",
             "named": true
           }
         ]
