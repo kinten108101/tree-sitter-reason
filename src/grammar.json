@@ -9307,27 +9307,32 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "TOKEN",
+          "type": "ALIAS",
           "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "let"
-              },
-              {
-                "type": "PATTERN",
-                "value": "[$&*+\\-/<=>@^|]"
-              },
-              {
-                "type": "REPEAT",
-                "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "let"
+                },
+                {
                   "type": "PATTERN",
-                  "value": "[!$%&*+\\-./:<=>?@^|~]"
+                  "value": "[$&*+\\-/<=>@^|]"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "[!$%&*+\\-./:<=>?@^|~]"
+                  }
                 }
-              }
-            ]
-          }
+              ]
+            }
+          },
+          "named": true,
+          "value": "main"
         },
         {
           "type": "SEQ",
