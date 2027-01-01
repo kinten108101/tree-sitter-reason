@@ -153,10 +153,21 @@ module.exports = grammar(require("./embedded/ocaml"), {
     module_binding: ($) =>
       seq(
         field("name", choice($._module_name, alias("_", $.module_name))),
-        repeat($.module_parameter),
+        $._module_parameters,
         // optional($._module_typed),
         optional(seq(optional(choice("=", ":=")), field("body", $._module_expression))),
         // repeat($.item_attribute),
+      ),
+
+    _module_parameters: ($) =>
+      parenthesize(
+        repeat($.module_parameter)
+      ),
+
+    module_parameter: ($) =>
+      seq(
+        field("name", choice($._module_name, alias("_", $.module_name))),
+        $._module_typed,
       ),
 
     _module_expression: ($) =>
