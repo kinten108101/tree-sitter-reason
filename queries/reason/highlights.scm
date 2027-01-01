@@ -166,7 +166,8 @@
   "nonrec"
   "rec"
   "private"
-  "virtual" ] @type.qualifier
+  ; "virtual"
+	] @type.qualifier
 
 ; [
 ;   "fun"
