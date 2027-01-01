@@ -203,10 +203,13 @@ module.exports = grammar(require("./embedded/ocaml"), {
         $._semicolon,
       ),
 
-    let_operator: ($) => token(choice(
-      seq("let", /[$&*+\-/<=>@^|]/, repeat(OP_CHAR)),
-      seq("let", "%", alias(/(\\#)?[a-zA-Z_][a-zA-Z\.0-9_']*/, $.attribute_id)),
-    )),
+    let_operator: ($) => choice(
+      token(seq("let", /[$&*+\-/<=>@^|]/, repeat(OP_CHAR))),
+      seq(
+        token(seq("let", "%")),
+        alias(token(/(\\#)?[a-zA-Z_][a-zA-Z\.0-9_']*/), $.attribute_id),
+      )
+    ),
 
     _let_binding_0: ($) =>
       seq(

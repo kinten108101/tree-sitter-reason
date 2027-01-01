@@ -1571,6 +1571,21 @@
     }
   },
   {
+    "type": "let_operator",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "attribute_id",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "list_expression",
     "named": true,
     "fields": {},
@@ -2901,10 +2916,6 @@
   },
   {
     "type": "let_and_operator",
-    "named": true
-  },
-  {
-    "type": "let_operator",
     "named": true
   },
   {
