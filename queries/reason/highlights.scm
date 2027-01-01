@@ -27,8 +27,7 @@
 ; Modules
 ;--------
 [(module_name)
- ; (module_type_name)
- ] @module
+ (module_type_name)] @module
 
 ; Types
 ;------
