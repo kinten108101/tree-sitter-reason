@@ -2347,11 +2347,6 @@
     }
   },
   {
-    "type": "type_variable",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "unit",
     "named": true,
     "fields": {}
@@ -2726,6 +2721,10 @@
   },
   {
     "type": "type_constructor",
+    "named": true
+  },
+  {
+    "type": "type_variable",
     "named": true
   },
   {

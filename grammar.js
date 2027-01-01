@@ -631,6 +631,9 @@ module.exports = grammar(require("./embedded/ocaml"), {
         $.type_nested
       ),
 
+    type_variable: ($) =>
+      token(seq('\'', /(\\#)?[a-z_][a-zA-Z0-9_]*/)),
+
     _simple_type: ($) =>
       choice(
         $.type_variable,
