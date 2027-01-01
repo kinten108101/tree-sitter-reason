@@ -694,7 +694,18 @@ module.exports = grammar(require("./embedded/ocaml"), {
       ),
 
     function_type: ($) =>
-      prec.right(PREC.match, seq("(", commaSep1($._type), ")", "=>", $._type)),
+      prec.right(PREC.match, seq(
+        prec.right(PREC.match, choice(
+          seq(
+            "(",
+            sep1(",", $._type),
+            ")",
+          ),
+          $._simple_type
+        )),
+        "=>",
+        $._type
+      )),
 
     record_declaration: ($) =>
       seq("{", sep1(",", $.field_declaration), optional(","), "}"),
