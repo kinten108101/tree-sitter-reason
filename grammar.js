@@ -26,6 +26,7 @@ const PREC = {
   // I added
   index: 2,
   block: 2,
+  signature_block: 2,
 };
 
 module.exports = grammar(require("./embedded/ocaml"), {
@@ -62,9 +63,19 @@ module.exports = grammar(require("./embedded/ocaml"), {
           $.let_open_statement,
           $.open_statement,
           $.module_definition,
+          $.module_type_definition,
           $.exception_definition,
           $.mutable_record_update,
           $.external,
+        )
+      ),
+
+    _signature_statement: ($) =>
+      seq(
+        repeat($.item_attribute),
+        choice(
+          $.open_statement,
+          $.type_definition,
         )
       ),
 
@@ -79,6 +90,33 @@ module.exports = grammar(require("./embedded/ocaml"), {
         optional("rec"),
         $.module_binding,
         $._semicolon,
+      ),
+
+    module_type_definition: ($) =>
+      seq(
+        "module",
+        "type",
+        // optional($._attribute),
+        field("name", choice($._module_name, alias("_", $.module_name))),
+        $._module_type_binding,
+
+        $._semicolon,
+      ),
+
+    _module_type_binding: ($) =>
+      seq(
+        optional(choice("=", ":=")),
+        field("body", $._module_type),
+      ),
+
+    _module_type: ($) =>
+      choice(
+        $._simple_module_type,
+      ),
+
+    _simple_module_type: ($) =>
+      choice(
+        $.signature_block,
       ),
 
     exception_definition: ($) =>
@@ -487,6 +525,8 @@ module.exports = grammar(require("./embedded/ocaml"), {
       ),
 
     block: ($) => prec.right(PREC.block, seq("{", repeat($._statement), "}")),
+
+    signature_block: ($) => prec.right(PREC.signature_block, seq("{", repeat($._signature_statement), "}")),
 
     ternary_expression: ($) =>
       prec.left(
