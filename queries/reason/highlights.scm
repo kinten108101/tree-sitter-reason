@@ -152,7 +152,7 @@
   ; "new"
   ; "object"
   "of"
-  "sig"
+  ; "sig"
   ; "struct"
   "type"
   ; "val"
