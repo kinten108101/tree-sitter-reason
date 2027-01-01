@@ -75,6 +75,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
       seq(
         repeat($.item_attribute),
         choice(
+          $.value_specification,
           $.open_statement,
           $.type_definition,
         )
@@ -195,6 +196,19 @@ module.exports = grammar(require("./embedded/ocaml"), {
 
     mutable_record_update: ($) =>
       seq($.field_get_expression, "=", $.expression, $._semicolon),
+
+    value_specification: ($) =>
+      seq(
+        "let",
+        alias($._identifier, $.value_name),
+        ":",
+        optional(seq(
+          repeat1($.type_variable),
+          "."
+        )),
+        $._type,
+        $._semicolon,
+      ),
 
     let_binding: ($) =>
       seq(

@@ -2353,6 +2353,10 @@
         {
           "type": "type_definition",
           "named": true
+        },
+        {
+          "type": "value_specification",
+          "named": true
         }
       ]
     }
@@ -2690,6 +2694,29 @@
         },
         {
           "type": "parenthesized_operator",
+          "named": true
+        },
+        {
+          "type": "value_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "value_specification",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "_type",
+          "named": true
+        },
+        {
+          "type": "type_variable",
           "named": true
         },
         {
