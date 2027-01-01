@@ -217,8 +217,8 @@
 ; (item_extension
 ;   ["[%%" "]"] @punctuation.special)
 
-(quoted_extension
-  ["{%" "}"] @punctuation.special)
+; (quoted_extension
+;   ["{%" "}"] @punctuation.special)
 
 ; (quoted_item_extension
 ;   ["{%%" "}"] @punctuation.special)
