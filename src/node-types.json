@@ -156,6 +156,10 @@
     "named": true,
     "subtypes": [
       {
+        "type": "module_type_path",
+        "named": true
+      },
+      {
         "type": "signature_block",
         "named": true
       }
@@ -1768,6 +1772,25 @@
     }
   },
   {
+    "type": "module_type_path",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "extended_module_path",
+          "named": true
+        },
+        {
+          "type": "module_type_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "mutable_record_update",
     "named": true,
     "fields": {},
@@ -2890,6 +2913,10 @@
   },
   {
     "type": "module_name",
+    "named": true
+  },
+  {
+    "type": "module_type_name",
     "named": true
   },
   {

@@ -1779,6 +1779,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "module_type_path"
+        },
+        {
+          "type": "SYMBOL",
           "name": "_simple_module_type"
         }
       ]

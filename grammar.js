@@ -113,6 +113,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
 
     _module_type: ($) =>
       choice(
+        $.module_type_path,
         $._simple_module_type,
       ),
 
