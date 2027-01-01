@@ -9994,10 +9994,6 @@
       "type": "PATTERN",
       "value": "(\\\\#)?[a-z_][a-zA-Z0-9_']*"
     },
-    "_lowercase_identifier": {
-      "type": "PATTERN",
-      "value": "(\\\\#)?[\\p{Ll}_][\\p{XID_Continue}']*"
-    },
     "_capitalized_identifier": {
       "type": "PATTERN",
       "value": "[A-Z][a-zA-Z0-9_']*"
@@ -10049,7 +10045,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_lowercase_identifier"
+              "name": "_identifier"
             },
             {
               "type": "SYMBOL",
@@ -10535,6 +10531,44 @@
                 {
                   "type": "STRING",
                   "value": ":"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "REPEAT1",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "type_variable"
+                              }
+                            },
+                            {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_abstract_type"
+                              },
+                              "named": true,
+                              "value": "abstract_type"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "STRING",
+                          "value": "."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
                 },
                 {
                   "type": "SYMBOL",

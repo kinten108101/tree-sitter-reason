@@ -213,16 +213,14 @@ module.exports = grammar(require("./embedded/ocaml"), {
         choice("let", $.let_operator),
         optional("rec"),
         field("pattern", $._pattern),
-        optional(
-          seq(
-            ":",
-            optional(seq(
-              choice(repeat1($.type_variable), alias($._abstract_type, $.abstract_type)),
-              "."
-            )),
-            $._type
-          )
-        ),
+        optional(seq(
+          ":",
+          optional(seq(
+            choice(repeat1($.type_variable), alias($._abstract_type, $.abstract_type)),
+            "."
+          )),
+          $._type
+        )),
         "=",
         choice($.expression, $.block),
       ),
@@ -231,7 +229,14 @@ module.exports = grammar(require("./embedded/ocaml"), {
       seq(
         choice("and", $.let_and_operator),
         field("pattern", $._pattern),
-        optional(seq(":", $._type)),
+        optional(seq(
+          ":",
+          optional(seq(
+            choice(repeat1($.type_variable), alias($._abstract_type, $.abstract_type)),
+            "."
+          )),
+          $._type
+        )),
         "=",
         choice($.expression, $.block),
       ),
