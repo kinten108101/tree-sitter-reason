@@ -139,7 +139,7 @@
   "and"
   "as"
   "begin"
-  "class"
+  ; "class"
   "constraint"
   "end"
   "external"
