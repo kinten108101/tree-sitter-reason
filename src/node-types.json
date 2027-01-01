@@ -242,6 +242,10 @@
         "named": true
       },
       {
+        "type": "module_application",
+        "named": true
+      },
+      {
         "type": "module_path",
         "named": true
       }
@@ -2489,6 +2493,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "module_application",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "_simple_module_expression",
+            "named": true
+          }
+        ]
+      },
+      "functor": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_module_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {

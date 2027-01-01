@@ -124,7 +124,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
         $.module_path,
         // $.structure,
         // $.functor,
-        // $.module_application,
+        $.module_application,
       ),
 
     _simple_module_expression: ($) => $.block,

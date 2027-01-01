@@ -2147,6 +2147,10 @@
         {
           "type": "SYMBOL",
           "name": "module_path"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "module_application"
         }
       ]
     },
