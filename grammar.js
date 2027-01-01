@@ -298,6 +298,9 @@ module.exports = grammar(require("./embedded/ocaml"), {
         // $.exception_pattern
       ),
 
+    tuple_pattern: ($) =>
+      prec.left(PREC.prod, seq("(", $._pattern, ",", $._pattern, ")")),
+
     alias_pattern: ($) =>
       prec.left(PREC.match, seq($._pattern, "as", $._value_pattern)),
 
