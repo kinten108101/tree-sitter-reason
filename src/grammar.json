@@ -3445,15 +3445,11 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "_tuple_type"
+          "name": "tuple_type"
         },
         {
           "type": "SYMBOL",
           "name": "function_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "aliased_type"
         },
         {
           "type": "SYMBOL",

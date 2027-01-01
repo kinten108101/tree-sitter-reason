@@ -380,33 +380,15 @@
     ]
   },
   {
-    "type": "_tuple_type",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "_simple_type",
-        "named": true
-      },
-      {
-        "type": "tuple_type",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "_type",
     "named": true,
     "subtypes": [
       {
-        "type": "_tuple_type",
-        "named": true
-      },
-      {
-        "type": "aliased_type",
-        "named": true
-      },
-      {
         "type": "function_type",
+        "named": true
+      },
+      {
+        "type": "tuple_type",
         "named": true
       },
       {
@@ -449,25 +431,6 @@
         },
         {
           "type": "value_pattern",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "aliased_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "_type",
-          "named": true
-        },
-        {
-          "type": "type_variable",
           "named": true
         }
       ]

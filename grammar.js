@@ -623,7 +623,12 @@ module.exports = grammar(require("./embedded/ocaml"), {
       ),
 
     _type: ($) =>
-      choice($._tuple_type, $.function_type, $.aliased_type, $.type_nested),
+      choice(
+        $.tuple_type,
+        $.function_type,
+        // $.aliased_type,
+        $.type_nested
+      ),
 
     type_nested: ($) =>
       prec.right(PREC.app, seq($._type, "(", commaSep1($._type), ")")),
