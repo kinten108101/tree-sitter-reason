@@ -1107,8 +1107,16 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "_module_parameters"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_module_parameters"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "CHOICE",
