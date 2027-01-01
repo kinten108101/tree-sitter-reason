@@ -355,7 +355,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -497,7 +497,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -526,7 +526,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -1048,7 +1048,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -1077,7 +1077,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -1232,7 +1232,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -1728,7 +1728,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -10257,7 +10257,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -10278,7 +10278,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -10295,7 +10295,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -10312,7 +10312,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -10422,7 +10422,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_semicolon"
+          "name": "semicolon"
         }
       ]
     },
@@ -11467,7 +11467,7 @@
         }
       ]
     },
-    "_semicolon": {
+    "semicolon": {
       "type": "CHOICE",
       "members": [
         {
@@ -11476,7 +11476,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_automatic_semicolon"
+          "name": "_automaticsemicolon"
         }
       ]
     },
@@ -11889,7 +11889,7 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_automatic_semicolon"
+      "name": "_automaticsemicolon"
     }
   ],
   "inline": [

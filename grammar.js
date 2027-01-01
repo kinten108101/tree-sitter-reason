@@ -44,7 +44,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
     $._null,
 
     // Javascript
-    $._automatic_semicolon,
+    $._automaticsemicolon,
   ],
 
   extras: ($) => [/\s/, $.comment],
@@ -81,10 +81,10 @@ module.exports = grammar(require("./embedded/ocaml"), {
         )
       ),
 
-    expression_statement: ($) => seq($.expression, $._semicolon),
-    let_open_statement: ($) => seq("let", "open", $._module_expression, $._semicolon),
-    open_statement: ($) => seq("open", $._module_expression, $._semicolon),
-    include_statement: ($) => seq("include", $._module_expression, $._semicolon),
+    expression_statement: ($) => seq($.expression, $.semicolon),
+    let_open_statement: ($) => seq("let", "open", $._module_expression, $.semicolon),
+    open_statement: ($) => seq("open", $._module_expression, $.semicolon),
+    include_statement: ($) => seq("include", $._module_expression, $.semicolon),
 
     module_definition: ($) =>
       seq(
@@ -92,7 +92,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
         // optional($._attribute),
         optional("rec"),
         $.module_binding,
-        $._semicolon,
+        $.semicolon,
       ),
 
     module_type_definition: ($) =>
@@ -103,7 +103,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
         field("name", choice($._module_name, alias("_", $.module_name))),
         $._module_type_binding,
 
-        $._semicolon,
+        $.semicolon,
       ),
 
     _module_type_binding: ($) =>
@@ -127,7 +127,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
       seq(
         "exception",
         $.constructor_declaration,
-        $._semicolon,
+        $.semicolon,
       ),
 
     external: ($) =>
@@ -138,7 +138,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
         seq(":", $._type),
         "=",
         repeat1($.string),
-        $._semicolon
+        $.semicolon
       ),
 
     item_attribute: ($) =>
@@ -209,7 +209,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
     parenthesized_module_expression: ($) => parenthesize($._module_expression),
 
     mutable_record_update: ($) =>
-      seq($.field_get_expression, "=", $.expression, $._semicolon),
+      seq($.field_get_expression, "=", $.expression, $.semicolon),
 
     value_specification: ($) =>
       seq(
@@ -224,14 +224,14 @@ module.exports = grammar(require("./embedded/ocaml"), {
           ),
           $._type
         ),
-        $._semicolon,
+        $.semicolon,
       ),
 
     let_binding: ($) =>
       seq(
         $._let_binding_0,
         repeat($._let_and_binding),
-        $._semicolon,
+        $.semicolon,
       ),
 
     let_operator: ($) => choice(
@@ -633,7 +633,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
         // optional($._attribute),
         optional("nonrec"),
         $.type_binding,
-        $._semicolon,
+        $.semicolon,
       ),
 
     _type: ($) =>
@@ -764,7 +764,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
         ),
       ),
 
-    _semicolon: ($) => choice(";", $._automatic_semicolon),
+    semicolon: ($) => choice(";", $._automaticsemicolon),
 
     // JSX {{{
     _jsx_element: ($) => choice($.jsx_element, $.jsx_self_closing_element),
