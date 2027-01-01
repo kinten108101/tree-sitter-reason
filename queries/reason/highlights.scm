@@ -291,9 +291,11 @@
 ;   (match_operator)) @keyword
 
 ; (value_definition
-  [(let_operator)
+  [
    (let_and_operator)] @keyword
 ; )
+
+(let_operator "let%" @keyword)
 
 [
   "*"
