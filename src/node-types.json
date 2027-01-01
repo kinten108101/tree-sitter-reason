@@ -2357,7 +2357,7 @@
       "required": true,
       "types": [
         {
-          "type": "module_path",
+          "type": "_module_expression",
           "named": true
         }
       ]
@@ -2794,7 +2794,7 @@
       "required": true,
       "types": [
         {
-          "type": "module_path",
+          "type": "_module_expression",
           "named": true
         }
       ]

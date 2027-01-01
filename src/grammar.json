@@ -10253,7 +10253,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "module_path"
+          "name": "_module_expression"
         },
         {
           "type": "SYMBOL",
@@ -10270,7 +10270,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "module_path"
+          "name": "_module_expression"
         },
         {
           "type": "SYMBOL",
