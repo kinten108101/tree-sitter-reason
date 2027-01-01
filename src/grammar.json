@@ -9315,8 +9315,7 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "FIELD",
-              "name": "main",
+              "type": "ALIAS",
               "content": {
                 "type": "TOKEN",
                 "content": {
@@ -9332,7 +9331,9 @@
                     }
                   ]
                 }
-              }
+              },
+              "named": true,
+              "value": "main"
             },
             {
               "type": "ALIAS",

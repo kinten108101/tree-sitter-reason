@@ -296,7 +296,7 @@
 ; )
 
 (let_operator
-	main: (_) @keyword)
+	(main) @keyword)
 
 [
   "*"

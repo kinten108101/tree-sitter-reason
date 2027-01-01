@@ -1575,11 +1575,15 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
           "type": "attribute_id",
+          "named": true
+        },
+        {
+          "type": "main",
           "named": true
         }
       ]
@@ -2916,6 +2920,10 @@
   },
   {
     "type": "let_and_operator",
+    "named": true
+  },
+  {
+    "type": "main",
     "named": true
   },
   {
