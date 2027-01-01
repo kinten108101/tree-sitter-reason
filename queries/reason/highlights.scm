@@ -157,7 +157,7 @@
   "type"
   ; "val"
   "when"
-  "with"
+  ; "with"
 ] @keyword
 
 [
