@@ -3392,38 +3392,6 @@
         {
           "type": "SYMBOL",
           "name": "type_constructor_path"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "constructed_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "local_open_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "polymorphic_variant_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "package_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "hash_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "object_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "parenthesized_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_extension"
         }
       ]
     },
@@ -3443,6 +3411,10 @@
     "_type": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_simple_type"
+        },
         {
           "type": "SYMBOL",
           "name": "tuple_type"

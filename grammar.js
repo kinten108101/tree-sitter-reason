@@ -624,10 +624,17 @@ module.exports = grammar(require("./embedded/ocaml"), {
 
     _type: ($) =>
       choice(
+        $._simple_type,
         $.tuple_type,
         $.function_type,
         // $.aliased_type,
         $.type_nested
+      ),
+
+    _simple_type: ($) =>
+      choice(
+        $.type_variable,
+        $.type_constructor_path,
       ),
 
     type_nested: ($) =>

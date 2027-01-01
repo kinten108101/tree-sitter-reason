@@ -334,42 +334,6 @@
     "named": true,
     "subtypes": [
       {
-        "type": "constructed_type",
-        "named": true
-      },
-      {
-        "type": "extension",
-        "named": true
-      },
-      {
-        "type": "hash_type",
-        "named": true
-      },
-      {
-        "type": "local_open_type",
-        "named": true
-      },
-      {
-        "type": "object_type",
-        "named": true
-      },
-      {
-        "type": "package_type",
-        "named": true
-      },
-      {
-        "type": "parenthesized_type",
-        "named": true
-      },
-      {
-        "type": "polymorphic_variant_type",
-        "named": true
-      },
-      {
-        "type": "quoted_extension",
-        "named": true
-      },
-      {
         "type": "type_constructor_path",
         "named": true
       },
@@ -383,6 +347,10 @@
     "type": "_type",
     "named": true,
     "subtypes": [
+      {
+        "type": "_simple_type",
+        "named": true
+      },
       {
         "type": "function_type",
         "named": true
@@ -671,25 +639,6 @@
     }
   },
   {
-    "type": "class_type_path",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "class_type_name",
-          "named": true
-        },
-        {
-          "type": "extended_module_path",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "comment",
     "named": true,
     "extra": true,
@@ -750,25 +699,6 @@
         },
         {
           "type": "type_definition",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "constructed_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "_simple_type",
-          "named": true
-        },
-        {
-          "type": "_type",
           "named": true
         }
       ]
@@ -911,25 +841,6 @@
         },
         {
           "type": "module_name",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "extension",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "attribute_id",
-          "named": true
-        },
-        {
-          "type": "attribute_payload",
           "named": true
         }
       ]
@@ -1097,29 +1008,6 @@
       "types": [
         {
           "type": "_sequence_expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "hash_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "_simple_type",
-          "named": true
-        },
-        {
-          "type": "_type",
-          "named": true
-        },
-        {
-          "type": "class_type_path",
           "named": true
         }
       ]
@@ -1592,52 +1480,6 @@
     }
   },
   {
-    "type": "local_open_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "_type",
-          "named": true
-        },
-        {
-          "type": "extended_module_path",
-          "named": true
-        },
-        {
-          "type": "package_type",
-          "named": true
-        },
-        {
-          "type": "polymorphic_variant_type",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "method_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "_polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "method_name",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "module_application",
     "named": true,
     "fields": {
@@ -1829,25 +1671,6 @@
     "fields": {}
   },
   {
-    "type": "object_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "_simple_type",
-          "named": true
-        },
-        {
-          "type": "method_type",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "open_statement",
     "named": true,
     "fields": {},
@@ -1857,25 +1680,6 @@
       "types": [
         {
           "type": "_module_expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "package_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "_module_type",
-          "named": true
-        },
-        {
-          "type": "attribute_id",
           "named": true
         }
       ]
@@ -1993,21 +1797,6 @@
     }
   },
   {
-    "type": "parenthesized_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "_type",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "polymorphic_type",
     "named": true,
     "fields": {},
@@ -2025,29 +1814,6 @@
         },
         {
           "type": "type_variable",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "polymorphic_variant_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "_type",
-          "named": true
-        },
-        {
-          "type": "tag",
-          "named": true
-        },
-        {
-          "type": "tag_specification",
           "named": true
         }
       ]
@@ -2104,25 +1870,6 @@
       "types": [
         {
           "type": "identifier",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "quoted_extension",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "attribute_id",
-          "named": true
-        },
-        {
-          "type": "quoted_string_content",
           "named": true
         }
       ]
@@ -2394,25 +2141,6 @@
     "type": "tag",
     "named": true,
     "fields": {}
-  },
-  {
-    "type": "tag_specification",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "_type",
-          "named": true
-        },
-        {
-          "type": "tag",
-          "named": true
-        }
-      ]
-    }
   },
   {
     "type": "ternary_expression",
@@ -2713,15 +2441,7 @@
     "named": false
   },
   {
-    "type": "#",
-    "named": false
-  },
-  {
     "type": "%",
-    "named": false
-  },
-  {
-    "type": "&",
     "named": false
   },
   {
@@ -2817,18 +2537,6 @@
     "named": false
   },
   {
-    "type": "[%",
-    "named": false
-  },
-  {
-    "type": "[<",
-    "named": false
-  },
-  {
-    "type": "[>",
-    "named": false
-  },
-  {
     "type": "[@",
     "named": false
   },
@@ -2859,10 +2567,6 @@
   {
     "type": "begin",
     "named": false
-  },
-  {
-    "type": "class_type_name",
-    "named": true
   },
   {
     "type": "concat_operator",
@@ -2945,10 +2649,6 @@
     "named": true
   },
   {
-    "type": "method_name",
-    "named": true
-  },
-  {
     "type": "module",
     "named": false
   },
@@ -2970,10 +2670,6 @@
   },
   {
     "type": "nonrec",
-    "named": false
-  },
-  {
-    "type": "of",
     "named": false
   },
   {
@@ -3046,10 +2742,6 @@
   },
   {
     "type": "{",
-    "named": false
-  },
-  {
-    "type": "{%",
     "named": false
   },
   {
