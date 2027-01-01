@@ -67,8 +67,8 @@
 ;      (function_expression)])
 
 
-(value_specification
-  (value_name) @function)
+; (value_specification
+;   (value_name) @function)
 
 (external
   (value_name) @function)
