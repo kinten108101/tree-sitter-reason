@@ -206,7 +206,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
     let_operator: ($) => choice(
       token(seq("let", /[$&*+\-/<=>@^|]/, repeat(OP_CHAR))),
       seq(
-        token(seq("let", "%")),
+        field("main", token(seq("let", "%"))),
         alias(token(/(\\#)?[a-zA-Z_][a-zA-Z\.0-9_']*/), $.attribute_id),
       )
     ),

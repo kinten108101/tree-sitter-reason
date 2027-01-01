@@ -295,7 +295,8 @@
    (let_and_operator)] @keyword
 ; )
 
-(let_operator "let%" @keyword)
+(let_operator
+	main: (_) @keyword)
 
 [
   "*"
