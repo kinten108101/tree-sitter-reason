@@ -186,6 +186,17 @@ module.exports = grammar(require("./embedded/ocaml"), {
         choice(field("argument", $._simple_module_expression), seq("(", ")")),
       ),
 
+    module_application: ($) =>
+      seq(
+        field("functor", $._module_expression),
+        "(",
+        sep0(
+          ",",
+          field("argument", $._simple_module_expression),
+        ),
+        ")"
+      ),
+
     _simple_module_expression: ($) =>
       choice(
         $.block,
