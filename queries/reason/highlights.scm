@@ -240,7 +240,6 @@
 [
   ","
   "."
-  ";"
   ":"
   "="
   "|"
@@ -258,6 +257,10 @@
   ":="
 	"=>" ; new in reason, equivalent of ->
   ".." ] @punctuation.delimiter
+
+[
+  ";"
+ ] @punctuation.paren
 
 ; Operators
 ;----------
