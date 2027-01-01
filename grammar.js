@@ -214,9 +214,13 @@ module.exports = grammar(require("./embedded/ocaml"), {
         optional("rec"),
         field("pattern", $._pattern),
         optional(
-          choice(
-            seq(":", choice( repeat1($.type_variable), alias($._abstract_type, $.abstract_type)), ".", $._type),
-            seq(":", $._type)
+          seq(
+            ":",
+            optional(seq(
+              choice(repeat1($.type_variable), alias($._abstract_type, $.abstract_type)),
+              "."
+            )),
+            $._type
           )
         ),
         "=",
