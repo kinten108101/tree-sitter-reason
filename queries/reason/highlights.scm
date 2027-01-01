@@ -230,8 +230,9 @@
   "]"
   "[|"
   "|]"
-  "[<"
-  "[>" ] @punctuation.bracket
+  ; "[<"
+  ; "[>"
+	] @punctuation.bracket
 
 [
   "("
@@ -240,8 +241,8 @@
   "}"
 ] @punctuation.paren
 
-(object_type
-  ["<" ">"] @punctuation.bracket)
+; (object_type
+;   ["<" ">"] @punctuation.bracket)
 
 [
   ","
