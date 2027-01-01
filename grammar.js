@@ -796,7 +796,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
 
     _jsx_element_name: ($) =>
       choice(
-        $._jsx_identifier,
+        path($.module_path, $._jsx_identifier)
         // alias($.nested_identifier, $.member_expression),
       ),
 
