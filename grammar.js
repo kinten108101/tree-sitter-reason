@@ -161,7 +161,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
 
     _module_parameters: ($) =>
       parenthesize(
-        sep(",", $.module_parameter)
+        sep0(",", $.module_parameter)
       ),
 
     module_parameter: ($) =>
@@ -824,4 +824,8 @@ function sep(delimiter, rule) {
 
 function sep1(delimiter, rule) {
   return seq(rule, repeat(seq(delimiter, rule)));
+}
+
+function sep0(delimiter, rule) {
+  return optional(sep1(delimiter, rule));
 }
