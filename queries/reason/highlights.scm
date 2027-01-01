@@ -211,8 +211,8 @@
 ; (floating_attribute
 ;   ["[@" "]"] @punctuation.special)
 
-(extension
-  ["[%" "]"] @punctuation.special)
+; (extension
+;   ["[%" "]"] @punctuation.special)
 
 ; (item_extension
 ;   ["[%%" "]"] @punctuation.special)
