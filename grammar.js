@@ -161,7 +161,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
 
     _module_parameters: ($) =>
       parenthesize(
-        repeat($.module_parameter)
+        sep(",", $.module_parameter)
       ),
 
     module_parameter: ($) =>
