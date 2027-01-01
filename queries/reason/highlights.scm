@@ -152,7 +152,7 @@
   "module"
   ; "new"
   ; "object"
-  "of"
+  ; "of"
   ; "sig"
   ; "struct"
   "type"
