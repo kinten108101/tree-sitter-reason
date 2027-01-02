@@ -246,9 +246,7 @@
 ;   ["<" ">"] @punctuation.bracket)
 
 [
-  ","
   "."
-  "|"
   "~"
   "?"
   "+"
@@ -266,8 +264,10 @@
 
 [
   "="
+  "|"
   ";"
   ":"
+  ","
  ] @punctuation.sequence
 
 ; Operators
