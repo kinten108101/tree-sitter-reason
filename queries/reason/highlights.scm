@@ -12,10 +12,11 @@
 ;;
 ;; (number) @string
 ;;
-;; ["open" "module"
+[
+;;  "open" "module"
 ;;  "let"
 ;;  "type"
-;;  "switch"] @keyword
+	"switch"] @keyword
 ;;
 ;; ["?"] @operator
 ;; "." @punctuation
