@@ -268,6 +268,10 @@
         "named": true
       },
       {
+        "type": "package_expression",
+        "named": true
+      },
+      {
         "type": "prefix_expression",
         "named": true
       },
@@ -518,6 +522,10 @@
           "named": true
         },
         {
+          "type": "let_module_definition",
+          "named": true
+        },
+        {
           "type": "let_open_statement",
           "named": true
         },
@@ -574,6 +582,10 @@
         },
         {
           "type": "let_binding",
+          "named": true
+        },
+        {
+          "type": "let_module_definition",
           "named": true
         },
         {
@@ -675,6 +687,10 @@
         },
         {
           "type": "let_binding",
+          "named": true
+        },
+        {
+          "type": "let_module_definition",
           "named": true
         },
         {
@@ -1466,6 +1482,25 @@
     }
   },
   {
+    "type": "let_module_definition",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "module_binding",
+          "named": true
+        },
+        {
+          "type": "semicolon",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "let_open_statement",
     "named": true,
     "fields": {},
@@ -1741,6 +1776,25 @@
         },
         {
           "type": "semicolon",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "package_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "_module_expression",
+          "named": true
+        },
+        {
+          "type": "_module_type",
           "named": true
         }
       ]

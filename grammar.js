@@ -63,6 +63,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
           $.let_open_statement,
           $.open_statement,
           $.include_statement,
+          $.let_module_definition,
           $.module_definition,
           $.module_type_definition,
           $.exception_definition,
@@ -86,6 +87,15 @@ module.exports = grammar(require("./embedded/ocaml"), {
     let_open_statement: ($) => seq("let", "open", $._module_expression, $.semicolon),
     open_statement: ($) => seq("open", $._module_expression, $.semicolon),
     include_statement: ($) => seq("include", $._module_expression, $.semicolon),
+
+    let_module_definition: ($) =>
+      seq(
+        "let",
+        "module",
+        // optional($._attribute),
+        $.module_binding,
+        $.semicolon,
+      ),
 
     module_definition: ($) =>
       seq(
@@ -343,7 +353,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
         // $.bigarray_get_expression,
         // $.coercion_expression,
         // $.local_open_expression,
-        // $.package_expression,
+        $.package_expression,
         // $.new_expression,
         // $.object_copy_expression,
         // $.method_invocation,
@@ -351,6 +361,16 @@ module.exports = grammar(require("./embedded/ocaml"), {
         // $.parenthesized_expression,
         // $.ocamlyacc_value,
         // $._extension
+      ),
+
+    package_expression: ($) =>
+      parenthesize(
+        seq(
+          "module",
+          // optional($._attribute),
+          $._module_expression,
+          optional($._module_typed),
+        ),
       ),
 
     grouped_expression: ($) => seq("(", $.expression, ")"),

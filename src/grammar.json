@@ -4317,6 +4317,10 @@
         {
           "type": "SYMBOL",
           "name": "array_get_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "package_expression"
         }
       ]
     },
@@ -6304,18 +6308,6 @@
             {
               "type": "STRING",
               "value": "module"
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_attribute"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
             },
             {
               "type": "SYMBOL",
@@ -10208,6 +10200,10 @@
             },
             {
               "type": "SYMBOL",
+              "name": "let_module_definition"
+            },
+            {
+              "type": "SYMBOL",
               "name": "module_definition"
             },
             {
@@ -10324,6 +10320,27 @@
         {
           "type": "SYMBOL",
           "name": "_module_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "semicolon"
+        }
+      ]
+    },
+    "let_module_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "let"
+        },
+        {
+          "type": "STRING",
+          "value": "module"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "module_binding"
         },
         {
           "type": "SYMBOL",
