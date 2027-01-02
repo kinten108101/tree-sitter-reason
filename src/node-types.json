@@ -1746,6 +1746,10 @@
         {
           "type": "expression",
           "named": true
+        },
+        {
+          "type": "type_constructor",
+          "named": true
         }
       ]
     }
@@ -2104,6 +2108,10 @@
       "required": false,
       "types": [
         {
+          "type": "include_statement",
+          "named": true
+        },
+        {
           "type": "item_attribute",
           "named": true
         },
@@ -2178,10 +2186,6 @@
           "named": true
         },
         {
-          "type": "block",
-          "named": true
-        },
-        {
           "type": "expression",
           "named": true
         }
@@ -2218,10 +2222,6 @@
       "types": [
         {
           "type": "_pattern",
-          "named": true
-        },
-        {
-          "type": "block",
           "named": true
         },
         {

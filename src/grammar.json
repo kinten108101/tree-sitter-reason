@@ -370,6 +370,10 @@
         "type": "CHOICE",
         "members": [
           {
+            "type": "SYMBOL",
+            "name": "_abstract_type"
+          },
+          {
             "type": "SEQ",
             "members": [
               {
@@ -6025,10 +6029,6 @@
           "name": "expression"
         },
         {
-          "type": "SYMBOL",
-          "name": "block"
-        },
-        {
           "type": "STRING",
           "value": ")"
         },
@@ -10248,6 +10248,10 @@
             },
             {
               "type": "SYMBOL",
+              "name": "include_statement"
+            },
+            {
+              "type": "SYMBOL",
               "name": "type_definition"
             }
           ]
@@ -10835,10 +10839,6 @@
         {
           "type": "SYMBOL",
           "name": "expression"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "block"
         },
         {
           "type": "STRING",

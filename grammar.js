@@ -77,6 +77,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
         choice(
           $.value_specification,
           $.open_statement,
+          $.include_statement,
           $.type_definition,
         )
       ),
@@ -354,10 +355,10 @@ module.exports = grammar(require("./embedded/ocaml"), {
     unpack: ($) => prec.left(PREC.prefix, seq("...", $._simple_expression)),
 
     switch_expression: ($) =>
-      seq("switch", "(", $.expression, $.block, ")", "{", repeat($._switch_case), "}"),
+      seq("switch", "(", $.expression, ")", "{", repeat($._switch_case), "}"),
 
     try_expression: ($) =>
-      seq("try", "(", $.expression, $.block, ")", "{", repeat($._switch_case), "}"),
+      seq("try", "(", $.expression, ")", "{", repeat($._switch_case), "}"),
 
     _switch_case: ($) => seq("|", $._pattern, "=>", $.expression),
 
@@ -464,6 +465,7 @@ module.exports = grammar(require("./embedded/ocaml"), {
       prec.right(
         PREC.prod,
         choice(
+          $._abstract_type,
           seq($._identifier, optional($._typed)),
           seq("~", $._identifier, optional($._typed)),
           seq(
