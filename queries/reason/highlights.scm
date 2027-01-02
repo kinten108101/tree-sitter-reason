@@ -292,12 +292,10 @@
 ; (match_expression
 ;   (match_operator)) @keyword
 
-; (value_definition
-  [
-   (let_and_operator)] @keyword
-; )
-
 (let_operator
+	(main) @keyword)
+
+(let_and_operator
 	(main) @keyword)
 
 [
