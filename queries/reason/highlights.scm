@@ -242,13 +242,6 @@
   "}"
 ] @punctuation.paren
 
-(function_expression
-	[
-  "("
-  ")"
-	 ] @punctuation.delimiter
-)
-
 ; (object_type
 ;   ["<" ">"] @punctuation.bracket)
 
