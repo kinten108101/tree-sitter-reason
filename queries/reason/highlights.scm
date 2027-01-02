@@ -261,14 +261,11 @@
   ; ":>"
   ; "+="
   ":="
-	"=>" ; new in reason, equivalent of ->
-  ".." ] @punctuation.delimiter
-
-[
   "="
   ";"
   ":"
- ] @punctuation.paren
+	"=>" ; new in reason, equivalent of ->
+  ".." ] @punctuation.delimiter
 
 ; Operators
 ;----------
