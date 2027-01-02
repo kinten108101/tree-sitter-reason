@@ -9381,27 +9381,32 @@
       ]
     },
     "let_and_operator": {
-      "type": "TOKEN",
+      "type": "ALIAS",
       "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "and"
-          },
-          {
-            "type": "PATTERN",
-            "value": "[$&*+\\-/<=>@^|]"
-          },
-          {
-            "type": "REPEAT",
-            "content": {
+        "type": "TOKEN",
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "and"
+            },
+            {
               "type": "PATTERN",
-              "value": "[!$%&*+\\-./:<=>?@^|~]"
+              "value": "[$&*+\\-/<=>@^|]"
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "PATTERN",
+                "value": "[!$%&*+\\-./:<=>?@^|~]"
+              }
             }
-          }
-        ]
-      }
+          ]
+        }
+      },
+      "named": true,
+      "value": "main"
     },
     "match_operator": {
       "type": "TOKEN",

@@ -1397,6 +1397,21 @@
     }
   },
   {
+    "type": "let_and_operator",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "main",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "let_binding",
     "named": true,
     "fields": {
@@ -2689,10 +2704,6 @@
   {
     "type": "let",
     "named": false
-  },
-  {
-    "type": "let_and_operator",
-    "named": true
   },
   {
     "type": "main",

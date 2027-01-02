@@ -243,6 +243,8 @@ module.exports = grammar(require("./embedded/ocaml"), {
       )
     ),
 
+    let_and_operator: ($) => alias(token(seq("and", /[$&*+\-/<=>@^|]/, repeat(OP_CHAR))), $.main),
+
     _let_binding_0: ($) =>
       seq(
         choice("let", $.let_operator),
